@@ -3,7 +3,7 @@ Agile Board Monolith
 ![Tests](https://github.com/cs390f26/agile-board-monolith/actions/workflows/RunPytest.yaml/badge.svg)<br>
 ![Tests](https://github.com/cs390f26/agile-board-monolith/actions/workflows/RunRuff.yaml/badge.svg)<br>
 
-This repo contains the specification for a simple agile board task manager that allows a project manager to create and manage tasks and assign them to a team member and view progress on a project.  We will deploy this application in a variety of ways using cloud technologies.
+This repo contains the specification for a simple agile board task manager that allows a project manager to create and manage tasks and assign them to a team member and view progress on a project. We will deploy this application in a variety of ways using cloud technologies.
 
 * [Use cases](docs/use-cases.md) - Describes what users will experience with the running system
 * [API](docs/open-api.yaml) - Describes the HTTP contract betwen the web brower (client) and the backend (server).

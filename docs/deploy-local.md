@@ -10,16 +10,16 @@ This document explains how to deploy the Agile Board Web App locally on your mac
    - [git Website](https://git-scm.com/install/)
 3) Install postgresql via brew 
    - Make sure brew is installed on your machine `brew version` or visit [Brew Website](https://brew.sh/) for more installation instructions.
-   - Download Postgresql using `brew install postgresql` or visit [Postgresql Website](https://wiki.postgresql.org/wiki/Homebrew) for more installation instructions.
+   - Download Postgresql using `brew install postgresql@16` or visit [Postgresql Website](https://wiki.postgresql.org/wiki/Homebrew) for more installation instructions.
    - Start Postgresql server `brew services start postgresql` or `brew services run postgresql` to not have it restart on boot time.
 4) Clone the repository
    - Clone the Agile Board Web App repository from GitHub in an ide or terminal using the following command `https://github.com/cs390f26/agile-board-monolith.git`
-5) Give permissions to run script
-   - Activate permissions for run script `chmod +x scripts/up-local.sh`.
-6) Seed Dummy Data
-   - Seed the dummy data using `PYTHONPATH=src python -m agile_board.seed`.
-7) Run the app
-   - Run the app using `./scripts/up-local.sh`.
+5) Run the initial dev script 
+   - Go to `scripts/initial-dev-local.sh` then change password
+   - run `scripts/initial-dev-local.sh` to setup virtual environment, postgresql user, create database, and tables
+6) Run flask environment
+   - run `up-local.sh` to run flask server on port 8000 
+
 
 ## Run pytest
 - `pytest` - runs the tests in the test folder

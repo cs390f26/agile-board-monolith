@@ -5,13 +5,11 @@ from agile_board import db
 
 # ---------- DATABASE INITIALIZATION ----------
 
-
 def test_init_db(db_conn):
     assert db.init_db(db_conn) is True
 
 
 # PERSON TABLE TESTS
-
 
 def test_create_and_get_person(db_conn):
     person_id = db.create_person(db_conn, "Alice")

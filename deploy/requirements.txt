@@ -1,6 +1,6 @@
 flask
 psycopg[binary,pool]
-dotenv
+python-dotenv
 pytest
 gunicorn
 ruff
