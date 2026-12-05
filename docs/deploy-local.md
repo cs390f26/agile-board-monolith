@@ -14,11 +14,25 @@ This document explains how to deploy the Agile Board Web App locally on your mac
    - Start Postgresql server `brew services start postgresql` or `brew services run postgresql` to not have it restart on boot time.
 4) Clone the repository
    - Clone the Agile Board Web App repository from GitHub in an ide or terminal using the following command `https://github.com/cs390f26/agile-board-monolith.git`
-5) Run the initial dev script 
-   - Go to `scripts/initial-dev-local.sh` then change password
+5) Create env file
+   - Create a `.env` file at the root of the repo with these variables, and set your own `DB_PASSWORD`:
+     ```dotenv
+     LOCAL_PG=postgresql@16
+     FLASK_PORT=8000
+     DB_PORT=5432
+
+     DB_USER=CHANGEME
+     DB_PASSWORD=CHANGEME
+     DB_NAME=agile_board
+     TEST_DB_NAME=agile_board_test
+
+     DB_URL=postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${DB_NAME}
+     TEST_DB_URL=postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${TEST_DB_NAME}
+     ```
+6) Run the initial dev script 
    - run `scripts/initial-dev-local.sh` to setup virtual environment, postgresql user, create database, and tables
-6) Run flask environment
-   - run `up-local.sh` to run flask server on port 8000 
+7) Run flask environment
+   - run `up-local.sh` to run flask server
 
 
 ## Run pytest
