@@ -22,6 +22,7 @@ This document explains how to deploy the Agile Board Web App locally on your mac
 
 
 ## Run pytest
+- For running tests you have to run `scripts/initial-dev-local.sh` first
 - `pytest` - runs the tests in the test folder
 
 ## Commands For Postgresql 
