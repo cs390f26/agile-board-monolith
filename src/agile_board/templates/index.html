@@ -6,6 +6,7 @@
     <title>Project Dashboard</title>
     <link rel="stylesheet" href="../static/common.css">
     <link rel="stylesheet" href="../static/index.css">
+    <script src="../static/config.js"></script>
 </head>
 <body>
 <header>
@@ -19,7 +20,7 @@
                 <option value="" selected disabled>Engineer</option>
             </select>
         </div>
-        <a class="manager-btn" href="manager">Manager</a>
+        <a class="manager-btn" href="manager.html">Manager</a>
     </div>
 </header>
 
@@ -84,7 +85,7 @@
     };
 
     async function loadSummary() {
-        const res = await fetch("/api/summary_json");
+        const res = await fetch(API_BASE + "/api/summary_json");
         if (!res.ok) throw new Error("Failed to load summary: " + res.status);
         const summary = await res.json();
 
@@ -102,7 +103,7 @@
     }
 
     function engineerUrl(personId) {
-        return "/engineer/" + encodeURIComponent(personId);
+        return "engineer.html?id=" + encodeURIComponent(personId);
     }
 
     function percentDone(list) {

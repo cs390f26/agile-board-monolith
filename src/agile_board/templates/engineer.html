@@ -6,6 +6,7 @@
     <title>Engineer Dashboard</title>
     <link rel="stylesheet" href="../static/common.css">
     <link rel="stylesheet" href="../static/engineer.css">
+    <script src="../static/config.js"></script>
 </head>
 <body>
 <header>
@@ -13,7 +14,7 @@
         <h1>{{ name }}'s tasks</h1>
         <p>Drag a ticket to a new lane to update its status</p>
     </div>
-    <a class="dashboard-btn" href="/">Dashboard</a>
+    <a class="dashboard-btn" href="index.html">Dashboard</a>
 </header>
 
 <main>
@@ -50,7 +51,7 @@
     const zones = document.querySelectorAll(".dropzone");
 
     async function fetchEngineerTasks() {
-        const res = await fetch(`/api/people/${encodeURIComponent(currentPersonId)}/tasks`);
+        const res = await fetch(`${API_BASE}/api/people/${encodeURIComponent(currentPersonId)}/tasks`);
         if (!res.ok) throw new Error(`Failed to fetch tasks: ${res.status}`);
         const data = await res.json();
         tasks = Array.isArray(data) ? data : (data.tasks || []);
@@ -58,7 +59,7 @@
     }
 
     async function postTaskInProgress(taskId) {
-        const res = await fetch(`/api/task/${encodeURIComponent(taskId)}/${encodeURIComponent(currentPersonId)}/inprogress`, {
+        const res = await fetch(`${API_BASE}/api/task/${encodeURIComponent(taskId)}/${encodeURIComponent(currentPersonId)}/inprogress`, {
             method: "POST",
             headers: { "Content-Type": "application/json" }
         });
@@ -67,7 +68,7 @@
     }
 
     async function postTaskDone(taskId) {
-        const res = await fetch(`/api/task/${encodeURIComponent(taskId)}/${encodeURIComponent(currentPersonId)}/done`, {
+        const res = await fetch(`${API_BASE}/api/task/${encodeURIComponent(taskId)}/${encodeURIComponent(currentPersonId)}/done`, {
             method: "POST",
             headers: { "Content-Type": "application/json" }
         });
